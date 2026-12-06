@@ -23,7 +23,7 @@
 - **Core:** TypeScript, React 18+, JavaScript (ES6+)
 - **State Management:** Redux Toolkit (`createSlice`, `createAsyncThunk`)
 - **Сборка и инструменты:** Vite, ESLint, Prettier, Path Aliases (`@/`)
-- **Тестирование:** Vitest
+- **Тестирование:** Vitest, React Testing Library
 - **UI и стилизация:** React Bootstrap, Bootstrap Icons, CSS Modules
 
 ---
@@ -80,7 +80,7 @@ src/
 
    Приложение будет доступно по адресу: `http://localhost:5173/dynamic-poll-engine/`
 
-5. **Запустите юнит-тесты:**
+5. **Запустите интеграционные и юнит-тесты:**
    ```bash
    npm test
    ```
