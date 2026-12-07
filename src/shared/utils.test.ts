@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 
-import { dateFormat, wordDeclension, getInitialPollId } from './utils';
+import { dateFormat, wordDeclension, getInitialPollId, getErrorMessage } from './utils';
 
 describe('shared/utils', () => {
   describe('wordDeclension', () => {
@@ -50,6 +50,14 @@ describe('shared/utils', () => {
 
       const result = getInitialPollId();
       expect(typeof result === 'number' || result === null).toBe(true);
+    });
+  });
+
+  describe('getErrorMessage', () => {
+    it('извлекает текст ошибки из переданного значения', () => {
+      expect(getErrorMessage(new Error('Сбой сети'))).toBe('Сбой сети');
+      expect(getErrorMessage('Доступ запрещен')).toBe('Доступ запрещен');
+      expect(getErrorMessage(null, 'Что-то пошло не так')).toBe('Что-то пошло не так');
     });
   });
 });

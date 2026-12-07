@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/hooks/redux';
 import { ScreenProps } from '@/types/ui';
 import { setPollFinished, submitPoll } from '@/slices/pollSlice';
 import { navigateTo, Routes } from '@/slices/routerSlice';
+import { getErrorMessage } from '@/shared/utils';
 
 export function FinishScreen({ onNotify }: ScreenProps) {
   const dispatch = useAppDispatch();
@@ -22,7 +23,7 @@ export function FinishScreen({ onNotify }: ScreenProps) {
 
       onNotify('Спасибо! Ваши ответы успешно отправлены.', 'success');
     } catch (error) {
-      onNotify(`Ошибка при отправке: ${error}`, 'danger');
+      onNotify(`Ошибка при отправке: ${getErrorMessage(error)}`, 'danger');
     }
   };
 

@@ -3,6 +3,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { AnswerResult, PollData } from '@/types/poll';
 import { pollApi } from '@/app/api';
 import { RootState } from '@/app/store';
+import { getErrorMessage } from '@/shared/utils';
 
 interface PollSliceMeta {
   curQuestionIdx: number;
@@ -26,8 +27,7 @@ export const fetchPoll = createAsyncThunk<PollData, number, { rejectValue: strin
 
       return (await response.json()) as PollData;
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Неизвестная ошибка загрузки';
-      return rejectWithValue(message);
+      return rejectWithValue(getErrorMessage(error, 'Неизвестная ошибка загрузки'));
     }
   }
 );
@@ -44,8 +44,7 @@ export const submitPoll = createAsyncThunk<
 
       if (!response.ok) throw new Error(`Ошибка отправки: ${response.status}`);
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Неизвестная ошибка отправки';
-      return rejectWithValue(message);
+      return rejectWithValue(getErrorMessage(error, 'Неизвестная ошибка отправки'));
     }
   },
   {

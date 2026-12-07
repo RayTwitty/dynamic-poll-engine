@@ -50,3 +50,15 @@ export const getInitialPollId = (): number | null => {
   // В режиме разработки с моками отдаем тестовый ID = 1, чтобы не вводить его в URL вручную
   return USE_MOCKS ? 1 : null;
 };
+
+/**
+ * Извлекает текст ошибки из переданного значения.
+ * @param error - Перехваченное исключение (экземпляр `Error`, строка или любое другое значение).
+ * @param fallback - Текст по умолчанию, если извлечь сообщение не удалось.
+ * @returns Строка с описанием ошибки.
+ */
+export const getErrorMessage = (error: unknown, fallback = 'Неизвестная ошибка'): string => {
+  if (typeof error === 'string') return error;
+  if (error instanceof Error && error.message) return error.message;
+  return fallback;
+};
