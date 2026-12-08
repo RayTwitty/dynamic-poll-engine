@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Button, Row, Col, Card, Spinner, Alert } from 'react-bootstrap';
+import { Button, Row, Col, Card, Spinner } from 'react-bootstrap';
 import { Download } from 'react-bootstrap-icons';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/redux';
@@ -9,6 +9,7 @@ import { fetchPoll } from '@/slices/pollSlice';
 import { addQuestion, setQuestions } from '@/slices/questionsSlice';
 import { navigateTo, Routes } from '@/slices/routerSlice';
 import { dateFormat, getInitialPollId } from '@/shared/utils';
+import { PollAlert } from './PollAlert';
 
 export function StartScreen({ onNotify }: ScreenProps) {
   const dispatch = useAppDispatch();
@@ -22,25 +23,11 @@ export function StartScreen({ onNotify }: ScreenProps) {
     }
   }, [dispatch, poll.id, pollId]);
 
-  if (pollId === null) {
-    return (
-      <Card className="poll-card">
-        <Alert variant="warning">
-          <span>Идентификатор опроса не указан в ссылке.</span>
-        </Alert>
-      </Card>
-    );
-  }
+  if (pollId === null)
+    return <PollAlert variant="warning" message="Идентификатор опроса не указан в ссылке." />;
 
-  if (poll.error) {
-    return (
-      <Card className="poll-card">
-        <Alert variant="danger">
-          <span>Не удалось загрузить опрос: {poll.error}</span>
-        </Alert>
-      </Card>
-    );
-  }
+  if (poll.error)
+    return <PollAlert variant="danger" message={`Не удалось загрузить опрос: ${poll.error}`} />;
 
   if (poll.isLoading)
     return (

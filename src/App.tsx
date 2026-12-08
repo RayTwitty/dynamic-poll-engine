@@ -4,9 +4,7 @@ import { Container, Toast, ToastContainer } from 'react-bootstrap';
 import { useAppSelector } from '@/hooks/redux';
 import { ToastVariant } from '@/types/ui';
 import { Routes } from '@/slices/routerSlice';
-import { StartScreen } from '@/components/StartScreen/StartScreen';
-import { QuestionsScreen } from '@/components/QuestionsScreen/QuestionsScreen';
-import { FinishScreen } from '@/components/FinishScreen/FinishScreen';
+import { StartScreen, QuestionsScreen, FinishScreen } from '@/components';
 
 interface ToastState {
   show: boolean;
@@ -14,7 +12,7 @@ interface ToastState {
   variant: ToastVariant;
 }
 
-export default function App() {
+export function App() {
   const path = useAppSelector((state) => state.router.path);
   const [toast, setToast] = useState<ToastState>({ show: false, message: '', variant: 'success' });
 
