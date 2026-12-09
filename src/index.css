@@ -141,8 +141,16 @@ body {
   transition: none;
 
   &:hover:not(:disabled) {
-    background-color: var(--poll-green-hover);
+    background-color: var(--poll-green);
+    border: none;
     color: #ffffff;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: var(--poll-green-hover);
+      color: #ffffff;
+    }
   }
 
   &:active:not(:disabled) {
@@ -172,8 +180,16 @@ body {
   transition: none;
 
   &:hover:not(:disabled) {
-    background-color: var(--poll-bg-control-hover);
+    background-color: var(--poll-bg-control);
+    border: none;
     color: var(--poll-text-primary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: var(--poll-bg-control-hover);
+      color: var(--poll-text-primary);
+    }
   }
 
   &:active:not(:disabled) {
@@ -201,8 +217,16 @@ body {
   transition: none;
 
   &:hover:not(:disabled) {
-    color: var(--poll-text-primary);
-    background-color: rgba(0, 0, 0, 0.03);
+    background: transparent;
+    border: none;
+    color: var(--poll-text-secondary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      color: var(--poll-text-primary);
+      background-color: rgba(0, 0, 0, 0.03);
+    }
   }
 
   &:active:not(:disabled) {
