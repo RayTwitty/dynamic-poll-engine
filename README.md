@@ -2,7 +2,7 @@
 
 Веб-приложение для создания и прохождения интерактивных опросов и тестирований со сложной логикой динамического ветвления вопросов.
 
-🔗 **[Посмотреть Live Demo](https://raytwitty.github.io/dynamic-poll-engine/)**
+🔗 **[Посмотреть Live Demo](https://raytwitty.github.io/dynamic-poll-engine/)** _(или [запустить с Redux-логгером в консоли](https://raytwitty.github.io/dynamic-poll-engine/?debug=true))_
 
 > Модернизированная версия реального продакшн-модуля опросов (ранее внедренного на портале [Народная экспертиза](https://narod-expert.ru/)), переписанная с нуля с legacy-стека (Class Components / Redux) на современный React, TypeScript и Redux Toolkit.
 
@@ -21,7 +21,7 @@
 ## 🛠 Технологический стек
 
 - **Core:** TypeScript, React 18+, JavaScript (ES6+)
-- **State Management:** Redux Toolkit (`createSlice`, `createAsyncThunk`)
+- **State Management:** Redux Toolkit (`createSlice`, `createAsyncThunk`, кастомный `Middleware`)
 - **Сборка и инструменты:** Vite, ESLint, Prettier, Path Aliases (`@/`)
 - **Тестирование:** Vitest, React Testing Library
 - **UI и стилизация:** React Bootstrap, Bootstrap Icons, CSS Modules
@@ -34,7 +34,7 @@
 
 ```text
 src/
-├── app/          # Конфигурация Redux store и изолированный API-слой с поддержкой моков
+├── app/          # Конфигурация Redux store, кастомный loggerMiddleware и API-слой с поддержкой моков
 ├── types/        # Контракты данных от API и типы UI-компонентов
 ├── slices/       # Redux Toolkit слайсы (управление опросом, очередью вопросов и роутингом)
 ├── hooks/        # Кастомные хуки с инкапсуляцией сложной бизнес-логики (useQuestionsScreen)
@@ -47,6 +47,7 @@ src/
 1. **Алгоритмическая сложность $O(1)$:** Поиск связей между выбранными ответами и зависимыми вопросами, а также фильтрация дубликатов в очереди реализованы через структуры данных `Set` и `Map` вместо вложенных циклов.
 2. **Мемоизация вычислений:** Расчет динамического прогресс-бара обернут в `useMemo` для исключения лишних пересчетов при ререндерах.
 3. **Декомпозиция UI и логики:** Вся логика навигации, валидации и перестроения очереди вынесена в кастомный хук `useQuestionsScreen`, оставляя компоненты максимально декларативными.
+4. **Кастомный Redux Middleware и типобезопасность:** Реализован типизированный логгер экшенов и диффов состояния (`loggerMiddleware`) с проверкой через `isAction` и группировкой в консоли (`console.groupCollapsed`), управляемый через конфигурацию окружения.
 
 ---
 
@@ -65,10 +66,11 @@ src/
    ```
 
 3. **Настройте переменные окружения:**
-   Создайте файл `.env` в корне проекта (по умолчанию можно включить режим моков для работы без бэкенда):
+   Создайте файл `.env` в корне проекта (по умолчанию можно включить режим моков для работы без бэкенда, а также Redux-логгер):
 
    ```env
    VITE_USE_MOCKS=true
+   VITE_ENABLE_LOGGER=true
    VITE_API_URL=http://localhost:8000
    ```
 
@@ -90,7 +92,7 @@ src/
 ## 📸 Скриншоты
 
 <p align="center">
-   <img width="32%" alt="1" src="https://github.com/user-attachments/assets/3dae06b0-1089-4f05-a741-a3e464c0b639" />
-   <img width="32%" alt="2" src="https://github.com/user-attachments/assets/b463a0bf-fc26-4a34-860b-59d673653f18" />
-   <img width="32%" alt="3" src="https://github.com/user-attachments/assets/b0d5b6f6-58b1-4be9-be66-5f4547ddc070" />
+   <img width="32%" alt="Стартовый экран опроса" src="https://github.com/user-attachments/assets/3dae06b0-1089-4f05-a741-a3e464c0b639" />
+   <img width="32%" alt="Прохождение опроса с выбором вариантов" src="https://github.com/user-attachments/assets/b463a0bf-fc26-4a34-860b-59d673653f18" />
+   <img width="32%" alt="Просмотр статистики результатов" src="https://github.com/user-attachments/assets/b0d5b6f6-58b1-4be9-be66-5f4547ddc070" />
 </p>
