@@ -34,7 +34,7 @@
 
 ```text
 src/
-├── app/          # Конфигурация Redux store, кастомный loggerMiddleware и API-слой с поддержкой моков
+├── app/          # Конфигурация Redux store, кастомный loggerMiddleware и API-слой с моками
 ├── types/        # Контракты данных от API и типы UI-компонентов
 ├── slices/       # Redux Toolkit слайсы (управление опросом, очередью вопросов и роутингом)
 ├── hooks/        # Кастомные хуки с инкапсуляцией сложной бизнес-логики (useQuestionsScreen)
@@ -93,6 +93,6 @@ src/
 
 <p align="center">
    <img width="32%" alt="Стартовый экран опроса" src="https://github.com/user-attachments/assets/3dae06b0-1089-4f05-a741-a3e464c0b639" />
-   <img width="32%" alt="Прохождение опроса с выбором вариантов" src="https://github.com/user-attachments/assets/b463a0bf-fc26-4a34-860b-59d673653f18" />
+   <img width="32%" alt="Прохождение опроса с выбором вариантов" src="https://github.com/user-attachments/assets/5627a507-9555-4e80-b639-7b8972169ec2" />
    <img width="32%" alt="Просмотр статистики результатов" src="https://github.com/user-attachments/assets/b0d5b6f6-58b1-4be9-be66-5f4547ddc070" />
 </p>
